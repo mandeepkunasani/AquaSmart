@@ -15,7 +15,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/ ./
 COPY data/ /app/data/
 COPY --from=web /web/dist ./static
+COPY render-start.sh /app/render-start.sh
 RUN useradd -m aquasmart && mkdir -p /app/storage && chown -R aquasmart /app
 USER aquasmart
 EXPOSE 8000
+ENTRYPOINT ["sh", "/app/render-start.sh"]
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
