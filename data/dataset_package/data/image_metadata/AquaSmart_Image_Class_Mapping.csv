@@ -1,0 +1,11 @@
+Species_Group,Source_Dataset,Source_Class,AquaSmart_Class,Default_Label_Type,Note
+Shrimp,TigerShrimpBD (Mendeley 10.17632/9dj4sk5d55.1),WSSV,Suspected_White_Spot,Suspected_Visual,Visual sign only; WSSV must be confirmed by PCR
+Shrimp,TigerShrimpBD (Mendeley 10.17632/9dj4sk5d55.1),Yellow Head,Suspected_Yellow_Head,Suspected_Visual,Lab confirmation required
+Shrimp,TigerShrimpBD (Mendeley 10.17632/9dj4sk5d55.1),Black Gill,Suspected_Black_Gill,Suspected_Visual,Can be environmental or infectious
+Shrimp,TigerShrimpBD (Mendeley 10.17632/9dj4sk5d55.1),Healthy,No_Visible_Symptom,Suspected_Visual,Absence of visible signs is not proof of health
+Shrimp,ShrimpDiseaseImageBD (Mendeley 10.17632/jhrtdj9txm.2),<per source folder>,<map manually>,Suspected_Visual,Fill after inspecting the downloaded folder names
+Fish,MatsyaDx-BD (Mendeley 10.17632/sxkynv9t7n),Bacterial Gill Disease,Suspected_Bacterial_Gill,Suspected_Visual,Carp species (Grass Carp / Rohu / Silver Carp)
+Fish,MatsyaDx-BD (Mendeley 10.17632/sxkynv9t7n),Bacterial Red Disease,Suspected_Bacterial_Red,Suspected_Visual,
+Fish,MatsyaDx-BD (Mendeley 10.17632/sxkynv9t7n),EUS,Suspected_EUS_Ulcer,Suspected_Visual,Epizootic Ulcerative Syndrome — lab confirmation required
+Fish,MatsyaDx-BD (Mendeley 10.17632/sxkynv9t7n),Healthy,No_Visible_Symptom,Suspected_Visual,
+Fish,Freshwater Fish Disease Aquaculture in South Asia (Kaggle),<7 class folders>,<map manually>,Suspected_Visual,Check licence on the Kaggle page before use

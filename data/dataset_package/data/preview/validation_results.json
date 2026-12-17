@@ -1,0 +1,755 @@
+{
+  "overall_pass": true,
+  "cross_dataset_checks": {
+    "main_equals_fish_plus_shrimp": true,
+    "fish_shrimp_balance": {
+      "Fish": 5000,
+      "Shrimp": 5000
+    },
+    "main_and_additional_tanks_disjoint": true,
+    "sensor_fault_classes_complete": true,
+    "aerator_rows_ge_2000": true,
+    "sensor_fault_rows_ge_2000": true,
+    "feeding_rows_ge_1000": true,
+    "weather_rows_ge_2000": true,
+    "main_rows_ge_10000": true
+  },
+  "datasets": [
+    {
+      "dataset": "Main water quality (10,000)",
+      "rows": 10000,
+      "columns": 39,
+      "duplicate_rows": 0,
+      "duplicate_ids": 0,
+      "missing_values": {
+        "Water_Temperature_C": 125,
+        "Dissolved_Oxygen_MG_L": 123,
+        "pH": 126,
+        "Turbidity_NTU": 125,
+        "Salinity_PPT": 121,
+        "Ammonia_MG_L": 129,
+        "Nitrite_MG_L": 125,
+        "Water_Level_CM": 126,
+        "DO_Change_Rate": 146,
+        "DO_Forecast_15M": 735,
+        "DO_Forecast_30M": 739,
+        "DO_Forecast_60M": 747
+      },
+      "physically_invalid_values": {},
+      "out_of_range_in_flagged_fault_rows": {
+        "Water_Temperature_C": 6
+      },
+      "class_distribution": {
+        "Risk_Level": {
+          "Normal": 6265,
+          "Warning": 3320,
+          "High_Risk": 275,
+          "Critical": 140
+        },
+        "Anomaly_Label": {
+          "Normal": 8633,
+          "Sensor_Fault": 851,
+          "Water_Quality_Excursion": 236,
+          "Low_DO_Event": 165,
+          "Rapid_DO_Decline": 115
+        },
+        "Sensor_Status": {
+          "Normal": 9149,
+          "Drift": 484,
+          "Disconnected": 115,
+          "Stuck_Value": 110,
+          "Missing_Data": 80,
+          "Outlier": 62
+        },
+        "Aerator_Status": {
+          "OFF": 5189,
+          "ON": 4619,
+          "FAULT": 192
+        },
+        "Aerator_Mode": {
+          "Auto_Standby": 5189,
+          "Auto_DO": 2871,
+          "Auto_Predictive": 907,
+          "Scheduled": 747,
+          "Sensor_Fallback": 135,
+          "Emergency": 132,
+          "Manual": 19
+        },
+        "Feeding_Status": {
+          "Not_Scheduled": 9636,
+          "Fed": 237,
+          "Reduced": 125,
+          "Skipped_Low_DO": 2
+        },
+        "Species": {
+          "Pacific Whiteleg Shrimp (Litopenaeus vannamei)": 5000,
+          "Rohu (Labeo rohita)": 2500,
+          "Nile Tilapia (Oreochromis niloticus)": 2500
+        },
+        "Data_Split": {
+          "Train": 6984,
+          "Test": 1500,
+          "Validation": 1484,
+          "Purged_Gap": 32
+        }
+      },
+      "data_source_values": [
+        "SYNTHETIC"
+      ],
+      "all_rows_marked_synthetic": true,
+      "temporal_consistency": {
+        "FISH_TANK_01": {
+          "rows": 2500,
+          "start": "2026-06-10 00:00:00",
+          "end": "2026-07-06 00:45:00",
+          "monotonic": true,
+          "irregular_intervals": 0,
+          "duplicate_timestamps": 0
+        },
+        "FISH_TANK_02": {
+          "rows": 2500,
+          "start": "2026-06-10 00:00:00",
+          "end": "2026-07-06 00:45:00",
+          "monotonic": true,
+          "irregular_intervals": 0,
+          "duplicate_timestamps": 0
+        },
+        "SHRIMP_TANK_01": {
+          "rows": 2500,
+          "start": "2026-06-10 00:00:00",
+          "end": "2026-07-06 00:45:00",
+          "monotonic": true,
+          "irregular_intervals": 0,
+          "duplicate_timestamps": 0
+        },
+        "SHRIMP_TANK_02": {
+          "rows": 2500,
+          "start": "2026-06-10 00:00:00",
+          "end": "2026-07-06 00:45:00",
+          "monotonic": true,
+          "irregular_intervals": 0,
+          "duplicate_timestamps": 0
+        }
+      },
+      "leakage_checks": {
+        "FISH_TANK_01": {
+          "forecast_target_mismatch": 0,
+          "change_rate_uses_future": 0,
+          "forecast_last_rows_empty": true,
+          "train_before_validation": true,
+          "validation_before_test": true,
+          "steps_between_train_and_val": 5,
+          "steps_between_val_and_test": 5,
+          "max_forecast_horizon_steps": 4,
+          "no_target_crosses_boundary": true,
+          "split_order_monotonic": false
+        },
+        "FISH_TANK_02": {
+          "forecast_target_mismatch": 0,
+          "change_rate_uses_future": 0,
+          "forecast_last_rows_empty": true,
+          "train_before_validation": true,
+          "validation_before_test": true,
+          "steps_between_train_and_val": 5,
+          "steps_between_val_and_test": 5,
+          "max_forecast_horizon_steps": 4,
+          "no_target_crosses_boundary": true,
+          "split_order_monotonic": false
+        },
+        "SHRIMP_TANK_01": {
+          "forecast_target_mismatch": 0,
+          "change_rate_uses_future": 0,
+          "forecast_last_rows_empty": true,
+          "train_before_validation": true,
+          "validation_before_test": true,
+          "steps_between_train_and_val": 5,
+          "steps_between_val_and_test": 5,
+          "max_forecast_horizon_steps": 4,
+          "no_target_crosses_boundary": true,
+          "split_order_monotonic": false
+        },
+        "SHRIMP_TANK_02": {
+          "forecast_target_mismatch": 0,
+          "change_rate_uses_future": 0,
+          "forecast_last_rows_empty": true,
+          "train_before_validation": true,
+          "validation_before_test": true,
+          "steps_between_train_and_val": 5,
+          "steps_between_val_and_test": 5,
+          "max_forecast_horizon_steps": 4,
+          "no_target_crosses_boundary": true,
+          "split_order_monotonic": false
+        }
+      },
+      "species_distribution": {
+        "Pacific Whiteleg Shrimp (Litopenaeus vannamei)": 5000,
+        "Rohu (Labeo rohita)": 2500,
+        "Nile Tilapia (Oreochromis niloticus)": 2500
+      },
+      "species_group_distribution": {
+        "Fish": 5000,
+        "Shrimp": 5000
+      },
+      "sensor_fault_rows_pct": 8.51,
+      "unit_consistency": {
+        "median_salinity_by_group_ppt": {
+          "Fish": 0.33,
+          "Shrimp": 17.97
+        },
+        "fish_freshwater_ok": true,
+        "shrimp_brackish_ok": true,
+        "do_mg_per_l_range_ok": true
+      }
+    },
+    {
+      "dataset": "Fish subset (5,000)",
+      "rows": 5000,
+      "columns": 39,
+      "duplicate_rows": 0,
+      "duplicate_ids": 0,
+      "missing_values": {
+        "Water_Temperature_C": 69,
+        "Dissolved_Oxygen_MG_L": 66,
+        "pH": 67,
+        "Turbidity_NTU": 64,
+        "Salinity_PPT": 64,
+        "Ammonia_MG_L": 66,
+        "Nitrite_MG_L": 66,
+        "Water_Level_CM": 66,
+        "DO_Change_Rate": 78,
+        "DO_Forecast_15M": 395,
+        "DO_Forecast_30M": 397,
+        "DO_Forecast_60M": 401
+      },
+      "physically_invalid_values": {},
+      "out_of_range_in_flagged_fault_rows": {
+        "Water_Temperature_C": 5
+      },
+      "class_distribution": {
+        "Risk_Level": {
+          "Normal": 3540,
+          "Warning": 1264,
+          "High_Risk": 145,
+          "Critical": 51
+        },
+        "Anomaly_Label": {
+          "Normal": 4299,
+          "Sensor_Fault": 456,
+          "Water_Quality_Excursion": 112,
+          "Low_DO_Event": 81,
+          "Rapid_DO_Decline": 52
+        },
+        "Sensor_Status": {
+          "Normal": 4544,
+          "Drift": 262,
+          "Stuck_Value": 62,
+          "Disconnected": 61,
+          "Missing_Data": 40,
+          "Outlier": 31
+        },
+        "Aerator_Status": {
+          "OFF": 3292,
+          "ON": 1613,
+          "FAULT": 95
+        },
+        "Aerator_Mode": {
+          "Auto_Standby": 3292,
+          "Auto_DO": 971,
+          "Auto_Predictive": 601,
+          "Sensor_Fallback": 76,
+          "Emergency": 52,
+          "Manual": 8
+        },
+        "Feeding_Status": {
+          "Not_Scheduled": 4844,
+          "Fed": 112,
+          "Reduced": 44
+        },
+        "Species": {
+          "Rohu (Labeo rohita)": 2500,
+          "Nile Tilapia (Oreochromis niloticus)": 2500
+        },
+        "Data_Split": {
+          "Train": 3492,
+          "Test": 750,
+          "Validation": 742,
+          "Purged_Gap": 16
+        }
+      },
+      "data_source_values": [
+        "SYNTHETIC"
+      ],
+      "all_rows_marked_synthetic": true,
+      "temporal_consistency": {
+        "FISH_TANK_01": {
+          "rows": 2500,
+          "start": "2026-06-10 00:00:00",
+          "end": "2026-07-06 00:45:00",
+          "monotonic": true,
+          "irregular_intervals": 0,
+          "duplicate_timestamps": 0
+        },
+        "FISH_TANK_02": {
+          "rows": 2500,
+          "start": "2026-06-10 00:00:00",
+          "end": "2026-07-06 00:45:00",
+          "monotonic": true,
+          "irregular_intervals": 0,
+          "duplicate_timestamps": 0
+        }
+      },
+      "leakage_checks": {
+        "FISH_TANK_01": {
+          "forecast_target_mismatch": 0,
+          "change_rate_uses_future": 0,
+          "forecast_last_rows_empty": true,
+          "train_before_validation": true,
+          "validation_before_test": true,
+          "steps_between_train_and_val": 5,
+          "steps_between_val_and_test": 5,
+          "max_forecast_horizon_steps": 4,
+          "no_target_crosses_boundary": true,
+          "split_order_monotonic": false
+        },
+        "FISH_TANK_02": {
+          "forecast_target_mismatch": 0,
+          "change_rate_uses_future": 0,
+          "forecast_last_rows_empty": true,
+          "train_before_validation": true,
+          "validation_before_test": true,
+          "steps_between_train_and_val": 5,
+          "steps_between_val_and_test": 5,
+          "max_forecast_horizon_steps": 4,
+          "no_target_crosses_boundary": true,
+          "split_order_monotonic": false
+        }
+      },
+      "species_distribution": {
+        "Rohu (Labeo rohita)": 2500,
+        "Nile Tilapia (Oreochromis niloticus)": 2500
+      },
+      "species_group_distribution": {
+        "Fish": 5000
+      },
+      "sensor_fault_rows_pct": 9.12,
+      "unit_consistency": {
+        "median_salinity_by_group_ppt": {
+          "Fish": 0.33
+        },
+        "fish_freshwater_ok": true,
+        "shrimp_brackish_ok": false,
+        "do_mg_per_l_range_ok": true
+      }
+    },
+    {
+      "dataset": "Shrimp subset (5,000)",
+      "rows": 5000,
+      "columns": 39,
+      "duplicate_rows": 0,
+      "duplicate_ids": 0,
+      "missing_values": {
+        "Water_Temperature_C": 56,
+        "Dissolved_Oxygen_MG_L": 57,
+        "pH": 59,
+        "Turbidity_NTU": 61,
+        "Salinity_PPT": 57,
+        "Ammonia_MG_L": 63,
+        "Nitrite_MG_L": 59,
+        "Water_Level_CM": 60,
+        "DO_Change_Rate": 68,
+        "DO_Forecast_15M": 340,
+        "DO_Forecast_30M": 342,
+        "DO_Forecast_60M": 346
+      },
+      "physically_invalid_values": {},
+      "out_of_range_in_flagged_fault_rows": {
+        "Water_Temperature_C": 1
+      },
+      "class_distribution": {
+        "Risk_Level": {
+          "Normal": 2725,
+          "Warning": 2056,
+          "High_Risk": 130,
+          "Critical": 89
+        },
+        "Anomaly_Label": {
+          "Normal": 4334,
+          "Sensor_Fault": 395,
+          "Water_Quality_Excursion": 124,
+          "Low_DO_Event": 84,
+          "Rapid_DO_Decline": 63
+        },
+        "Sensor_Status": {
+          "Normal": 4605,
+          "Drift": 222,
+          "Disconnected": 54,
+          "Stuck_Value": 48,
+          "Missing_Data": 40,
+          "Outlier": 31
+        },
+        "Aerator_Status": {
+          "ON": 3006,
+          "OFF": 1897,
+          "FAULT": 97
+        },
+        "Aerator_Mode": {
+          "Auto_DO": 1900,
+          "Auto_Standby": 1897,
+          "Scheduled": 747,
+          "Auto_Predictive": 306,
+          "Emergency": 80,
+          "Sensor_Fallback": 59,
+          "Manual": 11
+        },
+        "Feeding_Status": {
+          "Not_Scheduled": 4792,
+          "Fed": 125,
+          "Reduced": 81,
+          "Skipped_Low_DO": 2
+        },
+        "Species": {
+          "Pacific Whiteleg Shrimp (Litopenaeus vannamei)": 5000
+        },
+        "Data_Split": {
+          "Train": 3492,
+          "Test": 750,
+          "Validation": 742,
+          "Purged_Gap": 16
+        }
+      },
+      "data_source_values": [
+        "SYNTHETIC"
+      ],
+      "all_rows_marked_synthetic": true,
+      "temporal_consistency": {
+        "SHRIMP_TANK_01": {
+          "rows": 2500,
+          "start": "2026-06-10 00:00:00",
+          "end": "2026-07-06 00:45:00",
+          "monotonic": true,
+          "irregular_intervals": 0,
+          "duplicate_timestamps": 0
+        },
+        "SHRIMP_TANK_02": {
+          "rows": 2500,
+          "start": "2026-06-10 00:00:00",
+          "end": "2026-07-06 00:45:00",
+          "monotonic": true,
+          "irregular_intervals": 0,
+          "duplicate_timestamps": 0
+        }
+      },
+      "leakage_checks": {
+        "SHRIMP_TANK_01": {
+          "forecast_target_mismatch": 0,
+          "change_rate_uses_future": 0,
+          "forecast_last_rows_empty": true,
+          "train_before_validation": true,
+          "validation_before_test": true,
+          "steps_between_train_and_val": 5,
+          "steps_between_val_and_test": 5,
+          "max_forecast_horizon_steps": 4,
+          "no_target_crosses_boundary": true,
+          "split_order_monotonic": false
+        },
+        "SHRIMP_TANK_02": {
+          "forecast_target_mismatch": 0,
+          "change_rate_uses_future": 0,
+          "forecast_last_rows_empty": true,
+          "train_before_validation": true,
+          "validation_before_test": true,
+          "steps_between_train_and_val": 5,
+          "steps_between_val_and_test": 5,
+          "max_forecast_horizon_steps": 4,
+          "no_target_crosses_boundary": true,
+          "split_order_monotonic": false
+        }
+      },
+      "species_distribution": {
+        "Pacific Whiteleg Shrimp (Litopenaeus vannamei)": 5000
+      },
+      "species_group_distribution": {
+        "Shrimp": 5000
+      },
+      "sensor_fault_rows_pct": 7.9,
+      "unit_consistency": {
+        "median_salinity_by_group_ppt": {
+          "Shrimp": 17.97
+        },
+        "fish_freshwater_ok": true,
+        "shrimp_brackish_ok": true,
+        "do_mg_per_l_range_ok": true
+      }
+    },
+    {
+      "dataset": "Additional external test set",
+      "rows": 2880,
+      "columns": 39,
+      "duplicate_rows": 0,
+      "duplicate_ids": 0,
+      "missing_values": {
+        "Water_Temperature_C": 40,
+        "Dissolved_Oxygen_MG_L": 33,
+        "pH": 34,
+        "Turbidity_NTU": 34,
+        "Salinity_PPT": 35,
+        "Ammonia_MG_L": 39,
+        "Nitrite_MG_L": 33,
+        "Water_Level_CM": 32,
+        "DO_Change_Rate": 40,
+        "DO_Forecast_15M": 333,
+        "DO_Forecast_30M": 335,
+        "DO_Forecast_60M": 339
+      },
+      "physically_invalid_values": {},
+      "out_of_range_in_flagged_fault_rows": {},
+      "class_distribution": {
+        "Risk_Level": {
+          "Normal": 1974,
+          "Warning": 847,
+          "High_Risk": 38,
+          "Critical": 21
+        },
+        "Anomaly_Label": {
+          "Normal": 2438,
+          "Sensor_Fault": 368,
+          "Low_DO_Event": 41,
+          "Rapid_DO_Decline": 19,
+          "Water_Quality_Excursion": 14
+        },
+        "Sensor_Status": {
+          "Normal": 2512,
+          "Drift": 259,
+          "Stuck_Value": 35,
+          "Disconnected": 32,
+          "Missing_Data": 24,
+          "Outlier": 18
+        },
+        "Aerator_Status": {
+          "OFF": 1643,
+          "ON": 1183,
+          "FAULT": 54
+        },
+        "Aerator_Mode": {
+          "Auto_Standby": 1643,
+          "Auto_DO": 705,
+          "Auto_Predictive": 246,
+          "Scheduled": 220,
+          "Sensor_Fallback": 35,
+          "Emergency": 25,
+          "Manual": 6
+        },
+        "Feeding_Status": {
+          "Not_Scheduled": 2775,
+          "Fed": 67,
+          "Reduced": 38
+        },
+        "Species": {
+          "Rohu (Labeo rohita)": 1440,
+          "Pacific Whiteleg Shrimp (Litopenaeus vannamei)": 1440
+        },
+        "Data_Split": {
+          "External_Test": 2880
+        }
+      },
+      "data_source_values": [
+        "SYNTHETIC"
+      ],
+      "all_rows_marked_synthetic": true,
+      "temporal_consistency": {
+        "FISH_TANK_X1": {
+          "rows": 1440,
+          "start": "2026-08-20 00:00:00",
+          "end": "2026-09-03 23:45:00",
+          "monotonic": true,
+          "irregular_intervals": 0,
+          "duplicate_timestamps": 0
+        },
+        "SHRIMP_TANK_X1": {
+          "rows": 1440,
+          "start": "2026-08-20 00:00:00",
+          "end": "2026-09-03 23:45:00",
+          "monotonic": true,
+          "irregular_intervals": 0,
+          "duplicate_timestamps": 0
+        }
+      },
+      "leakage_checks": {
+        "FISH_TANK_X1": {
+          "forecast_target_mismatch": 0,
+          "change_rate_uses_future": 0,
+          "forecast_last_rows_empty": true
+        },
+        "SHRIMP_TANK_X1": {
+          "forecast_target_mismatch": 0,
+          "change_rate_uses_future": 0,
+          "forecast_last_rows_empty": true
+        }
+      },
+      "species_distribution": {
+        "Rohu (Labeo rohita)": 1440,
+        "Pacific Whiteleg Shrimp (Litopenaeus vannamei)": 1440
+      },
+      "species_group_distribution": {
+        "Fish": 1440,
+        "Shrimp": 1440
+      },
+      "sensor_fault_rows_pct": 12.78,
+      "unit_consistency": {
+        "median_salinity_by_group_ppt": {
+          "Fish": 0.29,
+          "Shrimp": 17.03
+        },
+        "fish_freshwater_ok": true,
+        "shrimp_brackish_ok": true,
+        "do_mg_per_l_range_ok": true
+      }
+    },
+    {
+      "dataset": "Aerator performance sessions",
+      "rows": 4992,
+      "columns": 31,
+      "duplicate_rows": 0,
+      "duplicate_ids": 0,
+      "missing_values": {
+        "Water_Temperature_C_Start": 80,
+        "DO_At_Start": 557,
+        "DO_Change_Rate_At_Start": 632,
+        "DO_Min_During": 332,
+        "DO_After_15M": 456,
+        "DO_After_30M": 457,
+        "DO_After_60M": 463,
+        "DO_At_End": 439,
+        "Fault_Status": 4943
+      },
+      "physically_invalid_values": {},
+      "out_of_range_in_flagged_fault_rows": {},
+      "class_distribution": {
+        "Trigger_Mode": {
+          "Auto_Predictive": 3986,
+          "Auto_DO": 705,
+          "Sensor_Fallback": 141,
+          "Emergency": 64,
+          "Scheduled": 53,
+          "Manual": 43
+        },
+        "Aerator_Recommended": {
+          "true": 4071,
+          "false": 921
+        },
+        "Aerator_Activated": {
+          "true": 4978,
+          "false": 14
+        },
+        "DO_Recovery_Achieved": {
+          "Not_Applicable": 3423,
+          "Yes": 787,
+          "Unknown_Sensor_Invalid": 557,
+          "No": 225
+        },
+        "Fault_Status": {
+          "NaN": 4943,
+          "Motor_Trip": 49
+        },
+        "Species_Group": {
+          "Fish": 2872,
+          "Shrimp": 2120
+        }
+      },
+      "data_source_values": [
+        "SYNTHETIC"
+      ],
+      "all_rows_marked_synthetic": true
+    },
+    {
+      "dataset": "Sensor fault detection windows",
+      "rows": 3000,
+      "columns": 31,
+      "duplicate_rows": 0,
+      "duplicate_ids": 0,
+      "missing_values": {
+        "R2": 159,
+        "R3": 239,
+        "R4": 331,
+        "R5": 401,
+        "R6": 471,
+        "R7": 470,
+        "R8": 475,
+        "Max_Step_Change": 85,
+        "Slope_Per_Hour": 151
+      },
+      "physically_invalid_values": {},
+      "out_of_range_in_flagged_fault_rows": {},
+      "class_distribution": {
+        "Fault_Label": {
+          "Normal": 1052,
+          "Missing_Data": 397,
+          "Drift": 392,
+          "Disconnected": 389,
+          "Stuck_Value": 387,
+          "Outlier": 383
+        },
+        "Parameter": {
+          "pH": 637,
+          "Turbidity_NTU": 607,
+          "Dissolved_Oxygen_MG_L": 596,
+          "Salinity_PPT": 586,
+          "Water_Temperature_C": 574
+        },
+        "Species_Group": {
+          "Fish": 1510,
+          "Shrimp": 1490
+        }
+      },
+      "data_source_values": [
+        "SYNTHETIC"
+      ],
+      "all_rows_marked_synthetic": true
+    },
+    {
+      "dataset": "Feeding and mortality (daily)",
+      "rows": 1440,
+      "columns": 31,
+      "duplicate_rows": 0,
+      "duplicate_ids": 0,
+      "missing_values": {},
+      "physically_invalid_values": {},
+      "out_of_range_in_flagged_fault_rows": {},
+      "class_distribution": {
+        "Feeding_Response": {
+          "Good": 655,
+          "Moderate": 469,
+          "Poor": 316
+        },
+        "Species_Group": {
+          "Fish": 720,
+          "Shrimp": 720
+        }
+      },
+      "data_source_values": [
+        "SYNTHETIC"
+      ],
+      "all_rows_marked_synthetic": true
+    },
+    {
+      "dataset": "Weather (hourly)",
+      "rows": 2400,
+      "columns": 13,
+      "duplicate_rows": 0,
+      "duplicate_ids": 0,
+      "missing_values": {},
+      "physically_invalid_values": {},
+      "out_of_range_in_flagged_fault_rows": {},
+      "class_distribution": {
+        "Rainy_Day": {
+          "false": 1512,
+          "true": 888
+        }
+      },
+      "data_source_values": [
+        "SYNTHETIC"
+      ],
+      "all_rows_marked_synthetic": true
+    }
+  ]
+}

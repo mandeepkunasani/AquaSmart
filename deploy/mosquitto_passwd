@@ -1,0 +1,1 @@
+# Generate with:  docker run --rm -v "$PWD/deploy:/d" eclipse-mosquitto:2 mosquitto_passwd -b -c /d/mosquitto_passwd aquasmart-device <password>

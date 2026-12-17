@@ -1,0 +1,28 @@
+services:
+  db:
+    image: timescale/timescaledb:latest-pg16     # plain PostgreSQL 16 also works
+    environment:
+      POSTGRES_DB: aquasmart
+      POSTGRES_USER: aquasmart
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U aquasmart"], interval: 5s, retries: 20 }
+
+  mqtt:
+    image: eclipse-mosquitto:2
+    ports: ["1883:1883"]
+    volumes: ["./deploy/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro", "./deploy/mosquitto_passwd:/mosquitto/config/passwd:ro"]
+
+  app:
+    build: .
+    env_file: .env
+    environment:
+      AQUASMART_DATABASE_URL: postgresql+psycopg://aquasmart:${POSTGRES_PASSWORD}@db:5432/aquasmart
+      AQUASMART_STORAGE_DIR: /app/storage
+      AQUASMART_DATASET_PACKAGE: /app/data/dataset_package/data
+      AQUASMART_MQTT_HOST: mqtt
+    ports: ["8000:8000"]
+    volumes: [storage:/app/storage]
+    depends_on: { db: { condition: service_healthy }, mqtt: { condition: service_started } }
+
+volumes: { dbdata: {}, storage: {} }
