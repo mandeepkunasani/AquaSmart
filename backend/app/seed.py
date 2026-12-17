@@ -49,6 +49,21 @@ def user(db, email, name, role, pw, **kw) -> User:
     return u
 
 
+def restore_missing_files(d: "Dataset", package_file) -> None:
+    """Rewrite seeded dataset files that the database knows about but the disk lost (e.g. after a cloud restart)."""
+    import hashlib
+
+    raw = None
+    for v in d.versions:
+        dest = settings.DATASET_STORAGE_DIR / v.stored_path
+        if dest.exists():
+            continue
+        raw = raw if raw is not None else package_file.read_bytes()
+        if hashlib.sha256(raw).hexdigest() == v.sha256:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(raw)
+
+
 def run(train_models: bool = True, history_days: int = 7):
     Base.metadata.create_all(engine)
     ensure_profiles()
@@ -169,6 +184,8 @@ def run(train_models: bool = True, history_days: int = 7):
                 _store(db, d, admin, p.name, p.read_bytes(), "Seeded from dataset package")
                 if approve and d.status == "validated":
                     d.status = "approved"
+            if d is not None and p.exists():
+                restore_missing_files(d, p)
             if d is not None and name.startswith("AquaSmart Water Quality 10k"):
                 main_dv = d.versions[-1]
         db.commit()
@@ -188,6 +205,12 @@ def run(train_models: bool = True, history_days: int = 7):
                     ml.train_version(db, mv)
                     mv.status, mv.deployed_at = "deployed", utcnow()
                     mv.notes = "Deployed for the prototype demo. Metrics are from SYNTHETIC data — re-train on real sensor data before field use."
+            # Hosts with an ephemeral disk lose model files on restart while the registry stays in the database.
+            for mv in db.scalars(select(MLModelVersion).where(MLModelVersion.status == "deployed")):
+                if mv.artifact_path and not (settings.STORAGE_DIR / mv.artifact_path).exists():
+                    log.info("re-training missing model artifact %s", mv.id)
+                    ml.train_version(db, mv)
+                    mv.status = "deployed"
             for task, mname in (("fish_image", "Fish Health Screening (image)"), ("shrimp_image", "Shrimp Health Screening (image)"),
                                 ("sensor_fault", "Sensor Fault Detector")):
                 if not db.scalar(select(MLModel).where(MLModel.name == mname)):
