@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
+import AquaBot from "./components/AquaBot";
+import PageFx from "./components/PageFx";
 import { Spinner } from "./components/ui";
 import { AuthProvider, homeFor, useAuth, type Role } from "./lib/auth";
 import { Forgot, Login, Register, Reset } from "./pages/Auth";
@@ -102,6 +104,8 @@ export default function App() {
             <Route path="*" element={<Home />} />
           </Route>
         </Routes>
+        <AquaBot />
+        <PageFx />
       </BrowserRouter>
     </AuthProvider>
   );
